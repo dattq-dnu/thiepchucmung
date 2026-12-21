@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Thiệp chúc mừng tốt nghiệp THPT dành tặng Trần Việt Anh.">
+  <title>Congratulations, Việt Anh! | Graduation 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d8b56b;
+      --gold-light: #f5dfa5;
+      --ink: #090909;
+      --muted: #b9b2a4;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: #f7f1e5;
+      font-family: "DM Sans", sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 8%, rgba(164,123,47,.18), transparent 42%),
+        radial-gradient(ellipse at 5% 90%, rgba(164,123,47,.09), transparent 35%),
+        #090909;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .15;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+      z-index: 5;
+    }
+    .page { min-height: 100vh; display: grid; place-items: center; padding: 34px 18px; }
+    .card {
+      position: relative; width: min(880px, 100%); min-height: 650px; padding: 58px 8%;
+      border: 1px solid rgba(216,181,107,.55);
+      outline: 1px solid rgba(216,181,107,.16); outline-offset: 8px;
+      background: linear-gradient(145deg, rgba(29,26,20,.96), rgba(10,10,10,.98) 55%, rgba(29,23,13,.96));
+      box-shadow: 0 35px 100px rgba(0,0,0,.65), inset 0 0 80px rgba(216,181,107,.035);
+      text-align: center; overflow: hidden;
+    }
+    .card::before, .card::after {
+      content: "✦"; position: absolute; color: var(--gold); opacity: .75; font-size: 25px;
+    }
+    .card::before { top: 23px; left: 25px; }
+    .card::after { bottom: 23px; right: 25px; }
+    .corner { position:absolute; width:42px; height:42px; border-color:var(--gold); opacity:.75; }
+    .tl {top:15px;left:15px;border-top:1px solid;border-left:1px solid}
+    .tr {top:15px;right:15px;border-top:1px solid;border-right:1px solid}
+    .bl {bottom:15px;left:15px;border-bottom:1px solid;border-left:1px solid}
+    .br {bottom:15px;right:15px;border-bottom:1px solid;border-right:1px solid}
+    .eyebrow { color:var(--gold); letter-spacing:.34em; text-transform:uppercase; font-size:11px; font-weight:700; }
+    .cap { font-size:64px; line-height:1; margin:30px auto 22px; filter:drop-shadow(0 8px 18px rgba(216,181,107,.2)); }
+    h1, h2 { font-family:"Playfair Display", Georgia, serif; font-weight:600; }
+    h1 { margin:0; font-size:clamp(38px,7vw,68px); line-height:1.08; color:var(--gold-light); }
+    .name { margin:14px 0 0; font-family:"Playfair Display",serif; font-size:clamp(28px,5vw,43px); letter-spacing:.07em; color:#fff8e8; }
+    .rule { width:105px; height:1px; margin:28px auto; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+    .intro { max-width:590px; margin:0 auto; color:#d6d0c4; font-size:16px; line-height:1.9; }
+    .message {
+      max-width:620px; margin:28px auto 0; padding:23px 25px;
+      border-top:1px solid rgba(216,181,107,.32); border-bottom:1px solid rgba(216,181,107,.32);
+      color:#eee5d3; font-family:"Playfair Display",serif; font-size:clamp(17px,2.5vw,21px); line-height:1.8;
+    }
+    .signature { margin-top:29px; color:var(--gold); font-size:13px; letter-spacing:.12em; }
+    .date { margin-top:10px; color:#8e8779; font-size:11px; letter-spacing:.2em; text-transform:uppercase; }
+    .actions { margin-top:34px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+    button {
+      border:1px solid var(--gold); background:linear-gradient(135deg,#f0d99f,#b88b3d);
+      color:#17120a; padding:13px 24px; border-radius:2px; font:700 12px "DM Sans",sans-serif;
+      letter-spacing:.13em; text-transform:uppercase; cursor:pointer; transition:.25s;
+    }
+    button:hover { transform:translateY(-2px); box-shadow:0 9px 25px rgba(216,181,107,.2); }
+    button.secondary { background:transparent; color:var(--gold-light); }
+    .hidden-message { display:none; animation:rise .8s ease both; }
+    .opened .hidden-message { display:block; }
+    .opened .intro { display:none; }
+    .opened .cap { animation:float 3s ease-in-out infinite; }
+    @keyframes rise { from {opacity:0;transform:translateY(18px)} to {opacity:1;transform:translateY(0)} }
+    @keyframes float { 50% {transform:translateY(-7px) rotate(-3deg)} }
+    .sparkle { position:fixed; width:3px;height:3px;background:var(--gold-light);border-radius:50%;opacity:0;pointer-events:none;animation:twinkle 3.8s infinite; }
+    @keyframes twinkle { 0%,100%{opacity:0;transform:scale(.4)} 50%{opacity:.8;transform:scale(1.5)} }
+    #confetti { position:fixed; inset:0; pointer-events:none; z-index:10; }
+    footer { color:#766e60; text-align:center; font-size:10px; letter-spacing:.18em; margin-top:28px; }
+    @media(max-width:600px) {
+      .page{padding:24px 17px}.card{padding:48px 8%;min-height:600px}
+      .cap{font-size:54px;margin-top:28px}.intro{font-size:14px}
+      .message{padding:19px 10px}.eyebrow{letter-spacing:.22em;font-size:10px}
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important} }
+  </style>
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <main class="page">
+    <section class="card" id="card" aria-label="Thiệp chúc mừng tốt nghiệp">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <div class="eyebrow">A new chapter begins · 2026</div>
+      <div class="cap" aria-hidden="true">🎓</div>
+      <h1>Congratulations</h1>
+      <div class="name">TRẦN VIỆT ANH</div>
+      <div class="rule"></div>
+      <p class="intro">Một hành trình đáng nhớ khép lại, mở ra cánh cửa của những ước mơ lớn hơn.<br>Hãy mở tấm thiệp để nhận lời chúc đặc biệt nhé!</p>
+      <div class="hidden-message" id="message">
+        <p class="message">
+          Chúc mừng Việt Anh đã chính thức chinh phục cột mốc tốt nghiệp THPT!<br>
+          Chúc Em luôn tự tin, bản lĩnh và giữ vững đam mê trên hành trình phía trước.
+          Mong rằng mỗi lựa chọn đều đưa em đến gần hơn với ước mơ, mỗi thử thách đều
+          giúp em trưởng thành và mỗi ngày mới đều có thật nhiều điều đáng mong chờ.
+          <br><strong style="color:#f1d99e">Tương lai rộng mở — hãy tỏa sáng theo cách của riêng bạn!</strong>
+        </p>
+        <div class="signature">TỰ HÀO VỀ EM · CHÚC MỪNG TỐT NGHIỆP</div>
+      </div>
+      <div class="actions">
+        <button id="openBtn" type="button">✦ Mở thiệp ✦</button>
+        <button class="secondary" id="againBtn" type="button" hidden>Pháo hoa lần nữa</button>
+      </div>
+      <div class="date">Graduation Year 2026</div>
+    </section>
+    <footer>MADE WITH BEST WISHES FOR TRẦN VIỆT ANH</footer>
+  </main>
+  <script>
+    const card = document.getElementById('card');
+    const openBtn = document.getElementById('openBtn');
+    const againBtn = document.getElementById('againBtn');
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let pieces = [], frame = 0;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+      canvas.style.width = innerWidth + 'px'; canvas.style.height = innerHeight + 'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    window.addEventListener('resize', resize); resize();
+
+    function celebrate() {
+      const colors = ['#f5dfa5','#d8b56b','#fff4d4','#b88b3d','#ffffff'];
+      for (let i=0;i<150;i++) pieces.push({
+        x:innerWidth/2+(Math.random()-.5)*innerWidth*.7, y:-20-Math.random()*innerHeight*.5,
+        vx:(Math.random()-.5)*4, vy:2+Math.random()*4, size:3+Math.random()*4,
+        angle:Math.random()*6.28, spin:(Math.random()-.5)*.18,
+        color:colors[Math.floor(Math.random()*colors.length)], life:180+Math.random()*100
+      });
+      if (!frame) animate();
+    }
+    function animate() {
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+      pieces = pieces.filter(p=>p.life>0 && p.y<innerHeight+30);
+      for (const p of pieces) {
+        p.x+=p.vx; p.y+=p.vy; p.vy+=.018; p.angle+=p.spin; p.life--;
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.angle);
+        ctx.fillStyle=p.color; ctx.globalAlpha=Math.min(1,p.life/35);
+        ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*1.8); ctx.restore();
+      }
+      if (pieces.length) frame=requestAnimationFrame(animate);
+      else { cancelAnimationFrame(frame); frame=0; ctx.clearRect(0,0,innerWidth,innerHeight); }
+    }
+    openBtn.addEventListener('click',()=>{
+      card.classList.add('opened');
+      document.getElementById('message').scrollIntoView({behavior:'smooth',block:'nearest'});
+      openBtn.hidden=true; againBtn.hidden=false; celebrate();
+    });
+    againBtn.addEventListener('click',celebrate);
+
+    // Những đốm sáng trang trí ngẫu nhiên
+    for(let i=0;i<28;i++){
+      const s=document.createElement('span'); s.className='sparkle';
+      s.style.left=Math.random()*100+'vw'; s.style.top=Math.random()*100+'vh';
+      s.style.animationDelay=(Math.random()*4)+'s'; s.style.animationDuration=(2.5+Math.random()*3)+'s';
+      document.body.appendChild(s);
+    }
+  </script>
+</body>
+</html>
